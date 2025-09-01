@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Nama Amerika</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        #downloadBtn {
+            background: #27ae60;
+        }
+        
+        #downloadBtn:hover {
+            background: #219653;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 20px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .names-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 10px;
+        }
+        
+        .name-item {
+            padding: 8px 12px;
+            background-color: #e8f4fc;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            button {
+                width: 100%;
+            }
+            
+            .names-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generator Nama Perempuan Amerika</h1>
+        <p class="description">Generator ini akan membuat 1000 nama perempuan Amerika unik dengan 5 angka dan 3 huruf acak di belakangnya.</p>
+        
+        <div class="controls">
+            <button id="generateBtn">Generate Nama</button>
+            <button id="downloadBtn">Download sebagai TXT</button>
+        </div>
+        
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="names-container" id="namesContainer">
+            <p class="description">Nama akan muncul di sini setelah di-generate</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2023 Generator Nama Amerika | File TXT akan berisi 1000 nama unik</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const generateBtn = document.getElementById('generateBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const namesContainer = document.getElementById('namesContainer');
+            
+            let generatedNames = [];
+            
+            // Daftar nama depan perempuan Amerika
+            const firstNames = [
+                'Emma', 'Olivia', 'Ava', 'Isabella', 'Sophia', 'Charlotte', 'Mia', 'Amelia', 'Harper', 'Evelyn',
+                'Abigail', 'Emily', 'Elizabeth', 'Mila', 'Ella', 'Avery', 'Sofia', 'Camila', 'Aria', 'Scarlett',
+                'Victoria', 'Madison', 'Luna', 'Grace', 'Chloe', 'Penelope', 'Layla', 'Riley', 'Zoey', 'Nora',
+                'Lily', 'Eleanor', 'Hannah', 'Lillian', 'Addison', 'Aubrey', 'Ellie', 'Stella', 'Natalie', 'Zoe',
+                'Leah', 'Hazel', 'Violet', 'Aurora', 'Savannah', 'Audrey', 'Brooklyn', 'Bella', 'Claire', 'Skylar'
+            ];
+            
+            // Daftar nama belakang Amerika
+            const lastNames = [
+                'Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez',
+                'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin',
+                'Lee', 'Perez', 'Thompson', 'White', 'Harris', 'Sanchez', 'Clark', 'Ramirez', 'Lewis', 'Robinson',
+                'Walker', 'Young', 'Allen', 'King', 'Wright', 'Scott', 'Torres', 'Nguyen', 'Hill', 'Flores',
+                'Green', 'Adams', 'Nelson', 'Baker', 'Hall', 'Rivera', 'Campbell', 'Mitchell', 'Carter', 'Roberts'
+            ];
+            
+            // Fungsi untuk menghasilkan angka acak
+            function getRandomNumbers() {
+                return Math.floor(10000 + Math.random() * 90000);
+            }
+            
+            // Fungsi untuk menghasilkan huruf acak
+            function getRandomLetters() {
+                const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+                let result = '';
+                for (let i = 0; i < 3; i++) {
+                    result += letters.charAt(Math.floor(Math.random() * letters.length));
+                }
+                return result;
+            }
+            
+            // Fungsi untuk menghasilkan nama unik
+            function generateUniqueName() {
+                let name;
+                let isUnique = false;
+                
+                while (!isUnique) {
+                    const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+                    const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+                    const numbers = getRandomNumbers();
+                    const letters = getRandomLetters();
+                    
+                    name = `${firstName}${lastName}${numbers}${letters}`;
+                    
+                    if (!generatedNames.includes(name)) {
+                        isUnique = true;
+                        generatedNames.push(name);
+                    }
+                }
+                
+                return name;
+            }
+            
+            // Generate 1000 nama unik
+            generateBtn.addEventListener('click', function() {
+                generatedNames = [];
+                namesContainer.innerHTML = '';
+                progressContainer.style.display = 'block';
+                progressBar.style.width = '0%';
+                
+                let count = 0;
+                const total = 1000;
+                
+                // Generate nama dalam batch untuk menghindari blocking UI
+                function generateBatch() {
+                    const batchSize = 50;
+                    const remaining = total - count;
+                    const currentBatchSize = Math.min(batchSize, remaining);
+                    
+                    for (let i = 0; i < currentBatchSize; i++) {
+                        const name = generateUniqueName();
+                        const nameElement = document.createElement('div');
+                        nameElement.className = 'name-item';
+                        nameElement.textContent = name;
+                        namesContainer.appendChild(nameElement);
+                    }
+                    
+                    count += currentBatchSize;
+                    progressBar.style.width = (count / total) * 100 + '%';
+                    
+                    if (count < total) {
+                        setTimeout(generateBatch, 10);
+                    } else {
+                        setTimeout(() => {
+                            progressContainer.style.display = 'none';
+                        }, 500);
+                    }
+                }
+                
+                generateBatch();
+            });
+            
+            // Download sebagai file TXT
+            downloadBtn.addEventListener('click', function() {
+                if (generatedNames.length === 0) {
+                    alert('Silakan generate nama terlebih dahulu!');
+                    return;
+                }
+                
+                const content = generatedNames.join('\n');
+                const blob = new Blob([content], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'nama_perempuan_amerika.txt';
+                document.body.appendChild(a);
+                a.click();
+                
+                // Bersihkan
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
